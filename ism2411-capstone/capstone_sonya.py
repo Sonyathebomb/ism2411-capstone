@@ -132,3 +132,28 @@ plt.savefig("charts/q1_revenue_by_category.png", dpi=300)
 plt.show()
 
 # Finding: Hardware is the top revenue driver at $621,993.45, powered by high average revenue per ticket rather than high ticket volume alone.
+
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+# How do resolution hours and customer satisfaction vary by category and priority level, and do longer resolution times lower satisfaction?
+
+# Analysis: Compare average resolution hours and satisfaction across category and priority levels
+q2_category = (df.groupby("category").agg(avg_resolution_hours=("resolution_hours", "mean"), avg_satisfaction=("satisfaction", "mean"),).sort_values("avg_resolution_hours", ascending=False))
+print("\n--- Question 2A: Resolution Hours & Satisfaction by Category ---")
+print(q2_category)
+
+q2_priority = (df.groupby("priority").agg(avg_resolution_hours=("resolution_hours", "mean"), avg_satisfaction=("satisfaction", "mean"),).sort_values("avg_resolution_hours", ascending=False))
+print("\n--- Question 2B: Resolution Hours & Satisfaction by Priority ---")
+print(q2_priority)
+
+# Chart: Scatter plot showing the relationship between average resolution hours and satisfaction across categories
+plt.figure(figsize=(10,5))
+sns.scatterplot(data=q2_category.reset_index(), x="avg_resolution_hours", y="avg_satisfaction", hue="category", s=200)
+plt.title("Average Resolution Hours vs. Customer Satisfaction by Category")
+plt.xlabel("Average Resolution Time (Hours)")
+plt.ylabel("Average Customer Satisfaction (1-5 Scale)")
+plt.legend(title="Category", bbox_to_anchor=(1.05, 1), loc='upper left')
+plt.tight_layout()
+plt.savefig("charts/q2_resolution_vs_satisfaction.png", dpi=300)
+plt.show()
+
+# Finding: Categories with the longest average resolution times (e.g., Hardware, Security, and Network) experience noticeably lower customer satisfaction scores than fast-turnaround categories like Password Reset.
