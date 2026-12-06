@@ -74,3 +74,21 @@ df["category"] = df["category"].replace({"Netwrok": "Network", "Hard Ware": "Har
 df = df.drop_duplicates()
 # Removes duplicates
 print("Clean shape:", df.shape)
+
+# Raw dataset: 5,000 rows x 9 columns (351.7 KB).
+# Ticket ID spans 50001 to 54960 (4,960 unique IDs), confirming 40 exact duplicate rows.
+# Missing values: Satisfaction = 702 (14.04%), Channel = 120 (2.40%), Opened Date = 27 literal nulls (0.54%) plus invalid strings/dates.
+# Data types: Billed Amount and Opened Date loaded as str due to '$', ',', and mixed/invalid date formats.
+# Resolution Hours is heavily right-skewed (mean = 18.61 hrs, median = 4.50 hrs, SD = 282.87) due to 9999.0 placeholders; 75% finish <= 12.60 hrs.
+# Satisfaction averages 4.24/5.00 across 4,298 valid ratings.
+# After cleaning (removing duplicates, bad dates, 9999 placeholders, and negative credits), clean shape is (4167, 9) — 833 rows (16.66%) removed.
+
+# ── 3. DERIVED COLUMNS ────────────────────────────────────────
+df["month"] = df["opened_date"].dt.month
+df["quarter"] = df["opened_date"].dt.quarter
+# Extract month and quarter from opened_date for time-based trend analysis
+# Reason" allows grouping ticket volume, revenue, and resolution times by month and quarter
+
+df["hourly_rate"] = df["billed_amount"] / df["resolution_hours"].replace(0, pd.NA)
+# Calculate effective hourly rate (billed_amount / resolution_hours)
+# Reason: the dataset arealy has total billed_amount so dividing by resolution_hours shows revenue generated per hour worked (replacing 0 hours with NaN to avoid division-by-sero errors)
