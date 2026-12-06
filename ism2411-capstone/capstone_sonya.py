@@ -179,3 +179,12 @@ plt.savefig("charts/q3_quarterly_revenue_by_client_size.png", dpi=300)
 plt.show()
 
 # Finding: Billed revenue remains steady across all four quarter of 2025, with small and medium clients driving the largest share of overall ticket volume and revenue compared to enterprise accounts.
+
+# ── 8. SAVE CLEAN DATA ────────────────────────────────────────
+df.to_csv("data/clean_data.csv", index=False)
+# Save the cleaned DF to csv
+# exports df without the pandas row index column
+# Reason: preserves the cleaned dataset for future reporting or dashboarding without re-running the raw cleaning pipeline
+
+print("\nCapstone complete. Clean data saved to data/clean_data.csv")
+print(f"Exported {len(df)} clean tickets totaling ${df['billed_amount'].sum():,.2f} in forward billed revenue.")
