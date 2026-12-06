@@ -1,4 +1,5 @@
 # ISM2411 Capstone - IT Help Desk Tickets
+[![Capstone video](https://img.youtube.com/vi/oUMOiWHf5JA/0.jpg)](https://www.youtube.com/watch?v=oUMOiWHf5JA)
 
 **Name:** Sonya Thompson
 
