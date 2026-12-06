@@ -4,5 +4,5 @@
 
 ## How to Run
 ```
-python3 capstone_retail.csv
+python3 capstone.py
 ```
