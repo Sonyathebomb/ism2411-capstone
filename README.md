@@ -2,7 +2,10 @@
 
 **Name:** Sonya Thompson
 
-## How to Run
+## How to Run 
 ```
-python3 capstone.py
+1. **Install required packages:** `pip install pandas matplotlib seaborn`
+2. **Verify data path:** Ensure the raw CSV is located at `data/capstone_it_helpdesk.csv`.
+3. **Run the script:** `python capstone_sonya.py`
+4. **View outputs:** The script exports the cleaned dataset to `data/clean_data.csv` and saves three PNG charts in the project root.
 ```
