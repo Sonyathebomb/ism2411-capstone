@@ -92,3 +92,23 @@ df["quarter"] = df["opened_date"].dt.quarter
 df["hourly_rate"] = df["billed_amount"] / df["resolution_hours"].replace(0, pd.NA)
 # Calculate effective hourly rate (billed_amount / resolution_hours)
 # Reason: the dataset arealy has total billed_amount so dividing by resolution_hours shows revenue generated per hour worked (replacing 0 hours with NaN to avoid division-by-sero errors)
+
+# ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
+print("\nDescriptive stats (clean):")
+print(df.describe())
+# Print summary statistics for all numeric columns in the cleaned dataset
+# Calculates count, mean, std, min, quartiles, and max for ticked_id, resolution_hours, billed_amount, and satisfaction
+# Reason: verifies that cleaning removed extreme outliers and converted billed_amount to a usable numeric type 
+
+print("\nBilled revenue by category:")
+print(df.groupby("category")["billed_amount"].sum().sort_values(ascending=False))
+# Aggregate total billed revenue by IT support category from highest to lowest
+# Groups the 4,167 clean tickets by category, sums billed_amount for eahc group, and sorts in descending order
+# Reason: indentifies which series areas generates the most foward billed revenue and ranks top revenue drivers for business decsion-making
+
+# Analysis: 
+# Total clean billed revenue:$2,154,838.92 across 4,167 tickets
+# Hardware is the #1 revenue driver at $621,993.45 
+# Top 3 categories (Hardware, Software, Network) generate $1,447,692.61, or 67.18% of all billed revenue.
+# Password Reset generates the least revenue at $106,738.62, nearly 6x less than Hardware.
+# Quarterly distribution is balanced across 2025 (quarter mean = 2.54, median = 3.0).
