@@ -157,3 +157,25 @@ plt.savefig("charts/q2_resolution_vs_satisfaction.png", dpi=300)
 plt.show()
 
 # Finding: Categories with the longest average resolution times (e.g., Hardware, Security, and Network) experience noticeably lower customer satisfaction scores than fast-turnaround categories like Password Reset.
+
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+# How do ticket demand and billed revenue differ across client sizes (Small, Medium, Enterprise) and quarters in 2025
+
+# Analysis: Group total billed revenue and ticket counts by quarter and client_size
+q3_summary = (df.groupby(["quarter", "client_size"]).agg(total_revenue=("billed_amount", "sum"), total_counts=("ticket_id", "count"),).reset_index())
+print("\n--- Question 3: Quarterly Revenue and Ticket Demand by Client Size ---")
+print(q3_summary)
+
+# Chart: Grouped line plot of quarterly billed revenue across client sizes
+plt.figure(figsize=(10,5))
+sns.lineplot(data=q3_summary, x="quarter", y="total_revenue", hue="client_size", marker="o", linewidth=2.5)
+plt.title("Quarterly Billed Revenue by Client Size (2025)")
+plt.xlabel("Quarter (2025)")
+plt.ylabel("Total Billed Revenue ($)")
+plt.xticks([1, 2, 3, 4], ["Q1", "Q2", "Q3", "Q4"])
+plt.legend(title="Client Size")
+plt.tight_layout()
+plt.savefig("charts/q3_quarterly_revenue_by_client_size.png", dpi=300)
+plt.show()
+
+# Finding: Billed revenue remains steady across all four quarter of 2025, with small and medium clients driving the largest share of overall ticket volume and revenue compared to enterprise accounts.
