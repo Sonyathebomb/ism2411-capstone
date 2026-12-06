@@ -112,3 +112,23 @@ print(df.groupby("category")["billed_amount"].sum().sort_values(ascending=False)
 # Top 3 categories (Hardware, Software, Network) generate $1,447,692.61, or 67.18% of all billed revenue.
 # Password Reset generates the least revenue at $106,738.62, nearly 6x less than Hardware.
 # Quarterly distribution is balanced across 2025 (quarter mean = 2.54, median = 3.0).
+
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+# Which IT support categories generate the most biled revenue, and is that revenue driven by ticket volume or average revenue per ticket?
+
+# Analysis: Aggregate total billed revenue, ticket count, and average bill per ticket by category
+q1_summary = (df.groupby("category").agg(total_revenue=("billed_amount", "sum"), ticket_count=("ticket_id", "count"), avg_revenue_per_ticket=("billed_amount", "mean"),).sort_values("total_revenue", ascending=False))
+print("\n--- Question 1: Revenue, Volume & Average Bill by Category ---")
+print(q1_summary)
+
+# Chart: Horizontal car chart of total billed revenue by category
+plt.figure(figsize=(10,5))
+sns.barplot(data=q1_summary.reset_index(), x="total_revenue", y="category", palette="Blues_r", hue="category", legend=False)
+plt.title("Total Billed Revenue by IT Support Category (2025)")
+plt.xlabel("Total Billed Revenue ($)")
+plt.ylabel("Support Category")
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_category.png", dpi=300)
+plt.show()
+
+# Finding: Hardware is the top revenue driver at $621,993.45, powered by high average revenue per ticket rather than high ticket volume alone.
