@@ -4,11 +4,11 @@ Author: Sonya Thompson
 Date:   Dec 2, 2026
 
 Business Questions:
-  1. [Your question 1]
-  2. [Your question 2]
-  3. [Your question 3]
+  1. Which IT support categories generate the most biled revenue, and is that revenue driven by ticket volume or average revenue per ticket?
+  2. How do resolution hours and customer satisfaction vary by category and priority level, and do longer resolution times lower satisfaction?
+  3. How do ticket demand and billed revenue differ across client sizes (Small, Medium, Enterprise) and quarters in 2025?
 
-AI Disclosure: [What, if anything, you used AI for]
+AI Disclosure: Help with identifying how to fix errors and formating code (which code would be best to use).
 """
 
 import pandas as pd
@@ -114,7 +114,7 @@ print(df.groupby("category")["billed_amount"].sum().sort_values(ascending=False)
 # Quarterly distribution is balanced across 2025 (quarter mean = 2.54, median = 3.0).
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
-# Which IT support categories generate the most biled revenue, and is that revenue driven by ticket volume or average revenue per ticket?
+# Which IT support categories generate the most billed revenue, and is that revenue driven by ticket volume or average revenue per ticket?
 
 # Analysis: Aggregate total billed revenue, ticket count, and average bill per ticket by category
 q1_summary = (df.groupby("category").agg(total_revenue=("billed_amount", "sum"), ticket_count=("ticket_id", "count"), avg_revenue_per_ticket=("billed_amount", "mean"),).sort_values("total_revenue", ascending=False))
@@ -159,7 +159,7 @@ plt.show()
 # Finding: Categories with the longest average resolution times (e.g., Hardware, Security, and Network) experience noticeably lower customer satisfaction scores than fast-turnaround categories like Password Reset.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
-# How do ticket demand and billed revenue differ across client sizes (Small, Medium, Enterprise) and quarters in 2025
+# How do ticket demand and billed revenue differ across client sizes (Small, Medium, Enterprise) and quarters in 2025?
 
 # Analysis: Group total billed revenue and ticket counts by quarter and client_size
 q3_summary = (df.groupby(["quarter", "client_size"]).agg(total_revenue=("billed_amount", "sum"), total_counts=("ticket_id", "count"),).reset_index())
@@ -188,3 +188,4 @@ df.to_csv("data/clean_data.csv", index=False)
 
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
 print(f"Exported {len(df)} clean tickets totaling ${df['billed_amount'].sum():,.2f} in forward billed revenue.")
+# Confirm completion and summarize key findings upon export
